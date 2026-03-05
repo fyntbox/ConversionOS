@@ -23,7 +23,7 @@ export async function POST(req: Request) {
           credits: {
             decrement: 1
           }
-        }
+        } as any
       });
     } catch (e) {
       console.error("Failed to deduct credit:", e);

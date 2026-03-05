@@ -44,26 +44,28 @@ export function UserNav() {
 
   return (
     <div className="flex items-center gap-2">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8 text-muted-foreground hover:text-foreground shadow-none"
-      >
-        <HelpCircle className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8 text-muted-foreground hover:text-foreground shadow-none"
-      >
-        <Bell className="h-4 w-4" />
-      </Button>
+      <div className="hidden sm:flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground shadow-none"
+        >
+          <HelpCircle className="h-4 w-4" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground shadow-none"
+        >
+          <Bell className="h-4 w-4" />
+        </Button>
+      </div>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="flex items-center gap-3 px-2 py-1.5 h-auto transition-colors rounded-md shadow-none border border-transparent select-none pointer-events-none sm:pointer-events-auto"
+            className="flex items-center gap-3 px-2 py-1.5 h-auto transition-colors rounded-md shadow-none border border-transparent select-none"
           >
             <div className="hidden md:flex flex-col items-end text-right">
               <span className="text-[13px] font-bold text-foreground leading-tight">
@@ -117,6 +119,31 @@ export function UserNav() {
                 className="h-8 text-[12px] font-bold bg-muted/50 hover:bg-muted rounded-md shadow-none"
               >
                 Manage
+              </Button>
+            </div>
+          </div>
+
+          <DropdownMenuSeparator className="m-0 bg-border/50" />
+
+          {/* Mobile Notifications - Stacked */}
+          <div className="sm:hidden p-4 space-y-3">
+            <span className="text-[13px] font-bold text-muted-foreground pl-1 uppercase">
+              Notifications
+            </span>
+            <div className="flex flex-col gap-2">
+              <Button
+                variant="outline"
+                className="justify-start gap-3 h-10 border-border/50 text-muted-foreground hover:text-foreground font-medium text-[13px]"
+              >
+                <Bell className="h-4 w-4" />
+                Notifications
+              </Button>
+              <Button
+                variant="outline"
+                className="justify-start gap-3 h-10 border-border/50 text-muted-foreground hover:text-foreground font-medium text-[13px]"
+              >
+                <HelpCircle className="h-4 w-4" />
+                Support & Help
               </Button>
             </div>
           </div>

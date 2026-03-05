@@ -14,7 +14,7 @@ const promptTemplate = new PromptTemplate({
 
 export async function getPageStructure(url: string, pageText: string) {
   const model = new ChatOpenAI({
-    modelName: "openai/gpt-4o-mini", // fast and cheap
+    modelName: "nvidia/nemotron-3-nano-30b-a3b:free-mini", // fast and cheap
     temperature: 0,
     apiKey: process.env.OPENROUTER_API_KEY,
     configuration: {

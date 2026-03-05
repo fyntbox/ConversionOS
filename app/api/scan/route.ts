@@ -11,11 +11,20 @@ import { ScanReport } from "@/types/scan.types";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { url, monthlyTraffic, currentCR, avgOrderValue } = body;
+    const { url, monthlyTraffic, currentCR, avgOrderValue, aiProvider, aiModel } = body;
 
-    // Validate inputs
-    if (!url) {
-      return NextResponse.json({ error: "URL is required" }, { status: 400 });
+    const aiConfig = {
+      provider: aiProvider || "openrouter",
+      modelName: aiModel || "nvidia/nemotron-3-nano-30b-a3b:free"
+    };
+
+    // Verify URL
+    if (!url) return NextResponse.json({ error: "URL is required" }, { status: 400 });
+
+    // Pre-check credits (Quick)
+    const activeUser = await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }});
+    if (activeUser && activeUser.credits < 10) {
+      return NextResponse.json({ error: "Insufficient credits (need 10)." }, { status: 403 });
     }
 
     // 1. Scrape Text
@@ -30,11 +39,11 @@ export async function POST(req: NextRequest) {
     const structuredContent = await getPageStructure(url, pageText);
 
     // 3. Parallel Execution: Scoring, Issues, Quick Wins (Chains 2, 3, 4)
-    console.log(`[Scan] AI: Evaluating content in parallel...`);
+    console.log(`[Scan] AI: Evaluating content in parallel with ${aiConfig.provider}/${aiConfig.modelName}...`);
     const [score, issues, quickWins] = await Promise.all([
-      scoreContent(url, structuredContent),
-      extractIssues(url, structuredContent),
-      extractQuickWins(url, structuredContent)
+      scoreContent(url, structuredContent, aiConfig as any),
+      extractIssues(url, structuredContent, aiConfig as any),
+      extractQuickWins(url, structuredContent, aiConfig as any)
     ]);
 
     // 4. Revenue Leakage Modeling
@@ -59,25 +68,38 @@ export async function POST(req: NextRequest) {
       quickWins: quickWins as any
     };
 
-    // 5. Store in Database
-    // For development without Auth, we check if a mock user exists, if not create one.
-    let user = await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }});
+    // 5. Store in Database and Deduct Credits (Sequential to avoid transaction timeouts)
+    console.log(`[Scan] AI tasks complete. Persisting results...`);
+
+    // Fetch user again right before DB ops (to ensure fresh connection)
+    let user = await prisma.user.findUnique({ where: { email: "founder@conversionos.com" }});
+    
     if (!user) {
       user = await prisma.user.create({
         data: {
           email: "founder@conversionos.com",
           name: "Test Founder",
+          credits: 190, // Initial 200 - 10 for this scan
         }
+      });
+    } else {
+      // Deduct credits
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { credits: { decrement: 10 } }
       });
     }
 
+    // Create scan record
     const scan = await prisma.scan.create({
       data: {
         userId: user.id,
         url,
-        frictionScore: Math.round(100 - score.overallScore), // Higher friction = lower score
+        frictionScore: Math.round(100 - score.overallScore),
         revenueLeakage: revenueModelOutput.revenueLift,
-        reportJson: reportJson as any, // Typed internally
+        reportJson: reportJson as any,
+        aiProvider: aiConfig.provider,
+        aiModel: aiConfig.modelName,
       }
     });
 

@@ -37,6 +37,7 @@ export default function AnalysePage() {
   const [websiteType, setWebsiteType] = useState("saas");
   const [monthlyTraffic, setMonthlyTraffic] = useState("5000");
   const [currentCR, setCurrentCR] = useState("2.0");
+  const [aiModel, setAiModel] = useState("nemotron");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -55,6 +56,11 @@ export default function AnalysePage() {
           monthlyTraffic: parseInt(monthlyTraffic) || 5000,
           currentCR: parseFloat(currentCR) || 2.0,
           avgOrderValue: 50, // Default value
+          aiProvider: aiModel === "mistral" ? "ollama" : "openrouter",
+          aiModel:
+            aiModel === "mistral"
+              ? "mistral"
+              : "nvidia/nemotron-3-nano-30b-a3b:free",
         }),
       });
 
@@ -180,6 +186,38 @@ export default function AnalysePage() {
                       onChange={(e) => setCurrentCR(e.target.value)}
                       className="h-12 border-border/50 bg-background/50 rounded-md shadow-none focus:ring-primary/20"
                     />
+                  </div>
+                  <div className="space-y-3 md:col-span-2">
+                    <label className="text-[14px] font-bold text-foreground">
+                      AI Model
+                    </label>
+                    <Select value={aiModel} onValueChange={setAiModel}>
+                      <SelectTrigger className="h-12 border-border/50 bg-background/50 rounded-md shadow-none focus:ring-primary/20">
+                        <SelectValue placeholder="Select AI Model" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="nemotron">
+                          <div className="flex flex-col">
+                            <span className="font-bold">
+                              Nemotron 70B (Cloud)
+                            </span>
+                            <span className="text-[11px] text-muted-foreground">
+                              OpenRouter Free Tier
+                            </span>
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="mistral">
+                          <div className="flex flex-col">
+                            <span className="font-bold">
+                              Mistral 7B (Local)
+                            </span>
+                            <span className="text-[11px] text-muted-foreground">
+                              Ollama - Mistral 7B Instruct v0.1
+                            </span>
+                          </div>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               </CardContent>

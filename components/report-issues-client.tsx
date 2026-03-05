@@ -25,6 +25,7 @@ interface Issue {
   whyItHurts: string;
   exactFix: string;
   improvedCopy?: string;
+  rewrittenOptions?: string[];
 }
 
 interface ReportIssuesClientProps {
@@ -32,12 +33,14 @@ interface ReportIssuesClientProps {
 }
 
 export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
-  const [filter, setFilter] = useState<string>("all");
+  const [filter, setFilter] = useState<string>("All");
+  const [issues, setIssues] = useState<Issue[]>(initialIssues);
+  const [rewritingId, setRewritingId] = useState<string | null>(null);
 
-  const priorities = ["all", "critical", "high", "medium", "low"];
+  const priorities = ["All", "Critical", "High", "Medium", "Low"];
 
-  const filteredIssues = initialIssues.filter((issue) => {
-    if (filter === "all") return true;
+  const filteredIssues = issues.filter((issue) => {
+    if (filter === "All") return true;
     // Normalize priority Comparison (assuming issue.priority might match these)
     return issue.priority.toLowerCase() === filter.toLowerCase();
   });
@@ -53,8 +56,8 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
       };
     if (pLower === "high" || pLower === "destructive")
       return {
-        color: "text-destructive bg-destructive/10 border-destructive/20",
-        bar: "bg-destructive",
+        color: "text-red-500 bg-red-500/10 border-red-500/20",
+        bar: "bg-red-500",
         icon: AlertTriangle,
       };
     if (pLower === "medium")
@@ -68,6 +71,39 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
       bar: "bg-emerald-500",
       icon: Info,
     };
+  };
+
+  const handleRewrite = async (
+    issueId: string,
+    context: string,
+    currentCopy: string,
+  ) => {
+    setRewritingId(issueId);
+    try {
+      const response = await fetch("/api/ai/rewrite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ context, currentCopy }),
+      });
+      const data = await response.json();
+      if (data.options) {
+        setIssues((prev) =>
+          prev.map((issue) =>
+            issue.id === issueId
+              ? {
+                  ...issue,
+                  rewrittenOptions: [currentCopy, ...data.options],
+                  improvedCopy: data.options[0],
+                }
+              : issue,
+          ),
+        );
+      }
+    } catch (error) {
+      console.error("Failed to rewrite:", error);
+    } finally {
+      setRewritingId(null);
+    }
   };
 
   return (
@@ -133,83 +169,134 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                 key={issue.id}
                 className="border-border/50 bg-card/40 backdrop-blur-md shadow-none ring-0 overflow-hidden hover:bg-card/60 transition-all border group"
               >
-                <div className="flex flex-col">
-                  {/* Status Bar */}
-                  <div className={cn("h-1 w-full", pInfo.bar)} />
+                <div className="p-6 flex flex-col sm:flex-row gap-6">
+                  <div className="flex-1 space-y-4">
+                    <div className="flex items-center gap-3">
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          "text-[13px] font-bold  h-6 rounded-md border py-0 px-2 flex items-center gap-1",
+                          pInfo.color,
+                        )}
+                      >
+                        <PriorityIcon className="h-3 w-3" />
+                        {issue.priority} Priority
+                      </Badge>
+                      <Badge
+                        variant="secondary"
+                        className="text-[13px] font-bold  h-6 rounded-md border py-0 px-2 bg-muted/50 text-muted-foreground border-border/50"
+                      >
+                        {issue.category}
+                      </Badge>
+                    </div>
 
-                  <div className="p-6 flex flex-col sm:flex-row gap-6">
-                    <div className="flex-1 space-y-4">
-                      <div className="flex items-center gap-3">
-                        <Badge
-                          variant="outline"
-                          className={cn(
-                            "text-[13px] font-bold  h-6 rounded-md border py-0 px-2 flex items-center gap-1",
-                            pInfo.color,
-                          )}
-                        >
-                          <PriorityIcon className="h-3 w-3" />
-                          {issue.priority} Priority
-                        </Badge>
-                        <Badge
-                          variant="secondary"
-                          className="text-[13px] font-bold  h-6 rounded-md border py-0 px-2 bg-muted/50 text-muted-foreground border-border/50"
-                        >
-                          {issue.category}
-                        </Badge>
-                      </div>
+                    <div className="space-y-2">
+                      <h4 className="text-[16px] font-bold text-foreground leading-snug">
+                        {issue.whatIsWrong}
+                      </h4>
+                      <p className="text-[13px] text-muted-foreground font-normal leading-relaxed">
+                        {issue.whyItHurts}
+                      </p>
+                    </div>
 
-                      <div className="space-y-2">
-                        <h4 className="text-[16px] font-bold text-foreground leading-snug">
-                          {issue.whatIsWrong}
-                        </h4>
-                        <p className="text-[13px] text-muted-foreground font-normal leading-relaxed">
-                          {issue.whyItHurts}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-border/50 bg-muted/20 overflow-hidden mt-4">
-                        <div className="p-5">
-                          <div className="flex items-start gap-3">
-                            <div className="h-7 w-7 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/20">
-                              <Lightbulb className="h-4 w-4 text-emerald-500" />
-                            </div>
-                            <div className="space-y-1.5">
-                              <span className="text-[13px] font-bold text-muted-foreground ">
-                                Recommended Fix
-                              </span>
-                              <p className="text-[14px] text-foreground font-normal leading-relaxed">
-                                {issue.exactFix}
-                              </p>
-                            </div>
+                    <div className="rounded-xl border border-border/50 bg-muted/20 overflow-hidden mt-4">
+                      <div className="p-5">
+                        <div className="flex items-start gap-3">
+                          <div className="h-7 w-7 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-500/20">
+                            <Lightbulb className="h-4 w-4 text-emerald-500" />
+                          </div>
+                          <div className="space-y-1.5">
+                            <span className="text-[13px] font-bold text-muted-foreground ">
+                              Recommended Fix
+                            </span>
+                            <p className="text-[14px] text-foreground font-normal leading-relaxed">
+                              {issue.exactFix}
+                            </p>
                           </div>
                         </div>
                       </div>
+                    </div>
 
-                      {issue.improvedCopy && (
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-primary/5 border border-primary/10 mt-4 group/copy transition-all hover:bg-primary/[0.08]">
-                          <div className="flex items-start gap-4">
-                            <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 border border-primary/20">
-                              <Zap className="h-4 w-4 text-primary" />
-                            </div>
-                            <div className="space-y-1">
-                              <span className="text-[13px] font-bold text-primary  flex items-center gap-2">
-                                Suggested Copywriting
-                              </span>
-                              <p className="text-[14px] font-medium italic text-foreground leading-relaxed">
-                                "{issue.improvedCopy}"
-                              </p>
-                            </div>
+                    {issue.improvedCopy && (
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl bg-primary/5 border border-primary/10 mt-4 group/copy transition-all hover:bg-primary/[0.08]">
+                        <div className="flex items-start gap-4">
+                          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5 border border-primary/20">
+                            <Zap className="h-4 w-4 text-primary" />
                           </div>
-                          <Button
-                            size="sm"
-                            className="h-9 px-4 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 text-[13px] font-bold shadow-none shrink-0"
-                          >
+                          <div className="space-y-1">
+                            <span className="text-[13px] font-bold text-primary  flex items-center gap-2">
+                              Suggested Copywriting
+                            </span>
+                            <p className="text-[14px] font-medium italic text-foreground leading-relaxed">
+                              "{issue.improvedCopy}"
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          size="sm"
+                          disabled={rewritingId === issue.id}
+                          onClick={() =>
+                            handleRewrite(
+                              issue.id,
+                              issue.whatIsWrong,
+                              issue.improvedCopy || "",
+                            )
+                          }
+                          className="h-9 px-4 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 text-[13px] font-bold shadow-none shrink-0"
+                        >
+                          {rewritingId === issue.id ? (
+                            <motion.div
+                              animate={{ rotate: 360 }}
+                              transition={{
+                                repeat: Infinity,
+                                duration: 1,
+                                ease: "linear",
+                              }}
+                            >
+                              <Sparkles className="h-3.5 w-3.5" />
+                            </motion.div>
+                          ) : (
                             <Sparkles className="h-3.5 w-3.5" />
-                            Rewrite with AI
-                          </Button>
+                          )}
+                          {rewritingId === issue.id
+                            ? "Rewriting..."
+                            : "Rewrite with AI"}
+                        </Button>
+                      </div>
+                    )}
+
+                    {issue.rewrittenOptions &&
+                      issue.rewrittenOptions.length > 0 && (
+                        <div className="mt-2 space-y-2">
+                          <span className="text-[11px] font-bold text-muted-foreground uppercase pl-1">
+                            Copy History
+                          </span>
+                          <div className="grid grid-cols-1 gap-2">
+                            {issue.rewrittenOptions.map((opt, i) => (
+                              <div
+                                key={i}
+                                className={cn(
+                                  "p-3 rounded-lg border text-[13px] italic transition-colors cursor-pointer",
+                                  issue.improvedCopy === opt
+                                    ? "bg-primary/10 border-primary/30 text-primary font-medium"
+                                    : "bg-muted/30 border-border/50 text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                                )}
+                                onClick={() => {
+                                  setIssues((prev) =>
+                                    prev.map((iss) =>
+                                      iss.id === issue.id
+                                        ? { ...iss, improvedCopy: opt }
+                                        : iss,
+                                    ),
+                                  );
+                                }}
+                              >
+                                "{opt}"
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       )}
-                    </div>
                   </div>
                 </div>
               </Card>

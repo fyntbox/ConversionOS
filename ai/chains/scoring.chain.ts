@@ -1,4 +1,4 @@
-import { ChatOpenAI } from "@langchain/openai";
+import { AIConfig, getModel } from "@/lib/ai";
 import { StructuredOutputParser } from "@langchain/core/output_parsers";
 import { PromptTemplate } from "@langchain/core/prompts";
 import { ScoringResultSchema } from "../parsers/json.parser";
@@ -13,18 +13,10 @@ const promptTemplate = new PromptTemplate({
   partialVariables: { format_instructions: parser.getFormatInstructions() },
 });
 
-export async function scoreContent(url: string, structuredContent: StructuredPageContent) {
-  const model = new ChatOpenAI({
-    modelName: "openai/gpt-4o", // use better model for scoring accuracy
-    temperature: 0,
-    apiKey: process.env.OPENROUTER_API_KEY,
-    configuration: {
-      baseURL: "https://openrouter.ai/api/v1",
-      defaultHeaders: {
-        "HTTP-Referer": "http://localhost:3000",
-        "X-Title": "ConversionOS",
-      },
-    },
+export async function scoreContent(url: string, structuredContent: StructuredPageContent, config?: AIConfig) {
+  const model = getModel(config?.provider || "openrouter", {
+    modelName: config?.modelName,
+    temperature: 0
   });
 
   const chain = promptTemplate.pipe(model).pipe(parser);

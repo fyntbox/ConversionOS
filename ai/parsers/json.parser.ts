@@ -45,3 +45,17 @@ export const ScanReportSchema = z.object({
   issues: z.array(IssueSchema),
   quickWins: z.array(QuickWinSchema),
 });
+
+export const ComparisonSchema = z.object({
+  yourScore: z.number().min(0).max(100),
+  competitorScore: z.number().min(0).max(100),
+  gaps: z.array(z.object({
+    category: z.string(),
+    yourPerformance: z.string(),
+    competitorPerformance: z.string(),
+    recommendation: z.string(),
+  })),
+  winningEdge: z.string(),
+  revenueGaps: z.string(),
+});
+

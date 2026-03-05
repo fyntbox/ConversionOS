@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
     try {
         const user = await prisma.user.findUnique({ where: { email: "founder@conversionos.com" }});
         if (user) {
-            await prisma.comparison.create({
+            await (prisma as any).comparison.create({
                 data: {
                     userId: user.id,
                     yourUrl,

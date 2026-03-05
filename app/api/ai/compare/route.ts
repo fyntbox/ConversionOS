@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
                     comparisonJson: comparison as any,
                     aiProvider: aiConfig.provider,
                     aiModel: aiConfig.modelName,
-                }
+                } as any
             });
             
             await prisma.user.update({

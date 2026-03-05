@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
           email: "founder@conversionos.com",
           name: "Test Founder",
           credits: 190, // Initial 200 - 10 for this scan
-        }
+        } as any
       });
     } else {
       // Deduct credits
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
         reportJson: reportJson as any,
         aiProvider: aiConfig.provider,
         aiModel: aiConfig.modelName,
-      }
+      } as any
     });
 
     console.log(`[Scan] Completed completely for ${url}. ScanID: ${scan.id}`);

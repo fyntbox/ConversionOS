@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
             
             await prisma.user.update({
                 where: { id: user.id },
-                data: { credits: { decrement: 5 } }
+                data: { credits: { decrement: 5 } } as any
             });
         }
     } catch (e) {

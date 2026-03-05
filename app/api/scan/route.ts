@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
       // Deduct credits
       await prisma.user.update({
         where: { id: user.id },
-        data: { credits: { decrement: 10 } }
+        data: { credits: { decrement: 10 } } as any
       });
     }
 

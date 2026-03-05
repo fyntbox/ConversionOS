@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex flex-col min-h-dvh">
       <header className="px-4 lg:px-6 h-14 flex items-center border-b border-border/40">
         <Link className="flex items-center justify-center" href="/">
-          <span className="font-bold text-xl tracking-tight text-primary">
+          <span className="font-semibold text-xl text-primary">
             ConversionOS
           </span>
         </Link>
@@ -35,7 +35,7 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center space-y-4 text-center">
               <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
+                <h1 className="text-3xl font-semibold sm:text-4xl md:text-5xl lg:text-6xl/none">
                   Your $39/month CRO Expert
                 </h1>
                 <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
@@ -65,14 +65,20 @@ export default function Home() {
         </section>
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t border-border/40">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           © 2026 ConversionOS. All rights reserved.
         </p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link className="text-xs hover:underline underline-offset-4" href="#">
+          <Link
+            className="text-[13px] hover:underline underline-offset-4"
+            href="#"
+          >
             Terms of Service
           </Link>
-          <Link className="text-xs hover:underline underline-offset-4" href="#">
+          <Link
+            className="text-[13px] hover:underline underline-offset-4"
+            href="#"
+          >
             Privacy
           </Link>
         </nav>

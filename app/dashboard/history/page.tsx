@@ -44,7 +44,7 @@ export default async function HistoryPage() {
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6 max-w-7xl mx-auto">
       <div className="flex flex-col gap-1">
-        <h2 className="text-[20px] font-bold text-foreground">
+        <h2 className="text-[20px] font-semibold text-foreground">
           Scan History & Reports
         </h2>
         <p className="text-muted-foreground text-[14px]">
@@ -55,7 +55,7 @@ export default async function HistoryPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="h-4 w-4 text-primary" />
-          <h3 className="text-[16px] font-bold text-foreground">
+          <h3 className="text-[16px] font-semibold text-foreground">
             Recent Reports
           </h3>
         </div>
@@ -105,7 +105,7 @@ export default async function HistoryPage() {
                     <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/head:opacity-100 group-hover/head:text-primary transition-all duration-200" />
                   </div>
                 </TableHead>
-                <TableHead className="text-right text-foreground font-bold h-11 pr-6">
+                <TableHead className="text-right text-foreground font-semibold h-11 pr-6">
                   Action
                 </TableHead>
               </TableRow>
@@ -141,7 +141,7 @@ export default async function HistoryPage() {
                               side="bottom"
                               className="rounded-md"
                             >
-                              <p className="text-[13px] font-bold">
+                              <p className="text-[13px] font-semibold">
                                 {scan.url}
                               </p>
                             </TooltipContent>

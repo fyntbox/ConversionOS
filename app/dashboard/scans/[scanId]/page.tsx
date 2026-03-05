@@ -78,12 +78,12 @@ export default async function ScanReportPage({
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <span className="text-[13px] font-bold text-muted-foreground ">
+            <span className="text-[13px] font-semibold text-muted-foreground ">
               Analysis Report
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <h1 className="text-[24px] font-bold tracking-tight text-foreground">
+            <h1 className="text-[24px] font-semibold text-foreground">
               Conversion Results
             </h1>
             <Badge
@@ -112,7 +112,7 @@ export default async function ScanReportPage({
                   </a>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="rounded-md">
-                  <p className="text-[13px] font-bold">{scan.url}</p>
+                  <p className="text-[13px] font-semibold">{scan.url}</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -126,7 +126,7 @@ export default async function ScanReportPage({
         <Card className="md:col-span-4 bg-card/40 backdrop-blur-md border-border/50 shadow-none ring-0 overflow-hidden relative group">
           <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <CardHeader className="pb-2">
-            <CardTitle className="text-[14px] font-bold text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-[14px] font-semibold text-muted-foreground flex items-center gap-2">
               <Activity className="h-4 w-4" />
               Impact Summary
             </CardTitle>
@@ -134,7 +134,7 @@ export default async function ScanReportPage({
           <CardContent className="flex flex-col items-center justify-center pt-4 pb-8 space-y-6">
             <FrictionGauge score={scan.frictionScore} size={160} />
             <div className="text-center space-y-1">
-              <p className="text-[13px] font-bold text-foreground">
+              <p className="text-[13px] font-semibold text-foreground">
                 {scan.frictionScore > 60
                   ? "Critical Resistance"
                   : scan.frictionScore > 30
@@ -154,18 +154,18 @@ export default async function ScanReportPage({
           <Card className="bg-card/40 backdrop-blur-md border-border/50 shadow-none ring-0 overflow-hidden relative group">
             <div className="absolute inset-0 bg-linear-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="pb-2">
-              <CardTitle className="text-[13px] font-bold text-emerald-500 flex items-center gap-2">
+              <CardTitle className="text-[13px] font-semibold text-emerald-500 flex items-center gap-2">
                 <TrendingUp className="h-4 w-4" />
                 Projected Revenue Lift
               </CardTitle>
             </CardHeader>
             <CardContent className="p-8 pt-4">
               <div className="flex flex-col gap-2">
-                <div className="text-[42px] font-bold text-emerald-500 leading-tight">
+                <div className="text-[42px] font-semibold text-emerald-500 leading-tight">
                   +${scan.revenueLeakage.toLocaleString()}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span className="text-[13px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     Monthly
                   </span>
                   <p className="text-[13px] text-muted-foreground font-medium italic">
@@ -173,7 +173,7 @@ export default async function ScanReportPage({
                   </p>
                 </div>
                 <div className="mt-6 p-4 rounded-md bg-emerald-500/5 border border-emerald-500/10">
-                  <p className="text-[12px] text-emerald-800 dark:text-emerald-400 font-medium leading-relaxed">
+                  <p className="text-[13px] text-emerald-800 dark:text-emerald-400 font-medium leading-relaxed">
                     By addressing the top high-priority issues, you can recover
                     significant revenue leakage currently lost to funnel
                     friction.
@@ -192,10 +192,10 @@ export default async function ScanReportPage({
                     <AlertTriangle className="h-5 w-5 text-destructive" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[13px] font-bold text-muted-foreground ">
+                    <p className="text-[13px] font-semibold text-muted-foreground ">
                       Critical Leaks
                     </p>
-                    <p className="text-[28px] font-bold text-destructive">
+                    <p className="text-[28px] font-semibold text-destructive">
                       {criticalCount}
                     </p>
                   </div>
@@ -209,10 +209,10 @@ export default async function ScanReportPage({
                     <CheckCircle2 className="h-5 w-5 text-primary" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[13px] font-bold text-muted-foreground ">
+                    <p className="text-[13px] font-semibold text-muted-foreground ">
                       Total Recommendations
                     </p>
-                    <p className="text-[28px] font-bold text-primary">
+                    <p className="text-[28px] font-semibold text-primary">
                       {report.issues?.length || 0}
                     </p>
                   </div>
@@ -233,7 +233,7 @@ export default async function ScanReportPage({
           {/* Quick Wins Card */}
           <Card className="bg-card/40 backdrop-blur-md border-border/50 shadow-none ring-0 overflow-hidden border">
             <CardHeader className="bg-muted/30 border-b pb-4">
-              <CardTitle className="text-[14px] font-bold text-foreground flex items-center gap-2">
+              <CardTitle className="text-[14px] font-semibold text-foreground flex items-center gap-2">
                 <Zap className="h-4 w-4 text-amber-500" />
                 Instant Quick Wins
               </CardTitle>
@@ -245,7 +245,7 @@ export default async function ScanReportPage({
               {report.quickWins?.map((win: any) => (
                 <div key={win.id} className="group">
                   <div className="space-y-2">
-                    <p className="text-[13px] font-bold leading-none text-foreground">
+                    <p className="text-[13px] font-semibold leading-none text-foreground">
                       {win.title}
                     </p>
                     <p className="text-[13px] text-muted-foreground leading-relaxed font-normal bg-muted/30 p-2.5 rounded-md border border-border/30">
@@ -260,7 +260,7 @@ export default async function ScanReportPage({
           {/* Detailed Metric Scores */}
           <Card className="bg-card/40 backdrop-blur-md border-border/50 shadow-none ring-0 overflow-hidden border">
             <CardHeader className="bg-muted/30 border-b pb-4">
-              <CardTitle className="text-[14px] font-bold text-foreground flex items-center gap-2">
+              <CardTitle className="text-[14px] font-semibold text-foreground flex items-center gap-2">
                 <Target className="h-4 w-4 text-primary" />
                 Performance Metrics
               </CardTitle>
@@ -302,11 +302,11 @@ export default async function ScanReportPage({
                       >
                         <metric.icon className="h-3.5 w-3.5 text-muted-foreground" />
                       </div>
-                      <span className="text-[13px] font-bold text-muted-foreground">
+                      <span className="text-[13px] font-semibold text-muted-foreground">
                         {metric.label}
                       </span>
                     </div>
-                    <span className="text-[13px] font-bold text-foreground">
+                    <span className="text-[13px] font-semibold text-foreground">
                       {metric.score}
                       <span className="text-muted-foreground font-normal text-[13px] ml-0.5">
                         /100

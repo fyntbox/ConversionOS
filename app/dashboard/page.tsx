@@ -68,7 +68,9 @@ export default async function WorkspacePage() {
     <div className="flex-1 space-y-8 p-4 md:p-8 pt-6 max-w-7xl mx-auto">
       <div className="flex items-center justify-between space-y-2">
         <div className="flex flex-col">
-          <h2 className="text-[20px] font-bold text-foreground">Workspace</h2>
+          <h2 className="text-[20px] font-semibold text-foreground">
+            Workspace
+          </h2>
           <p className="text-muted-foreground text-[14px]">
             Welcome back! Monitor your conversion performance.
           </p>
@@ -138,7 +140,7 @@ export default async function WorkspacePage() {
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle
                   className={cn(
-                    "text-[13px] font-bold text-muted-foreground transition-colors",
+                    "text-[13px] font-semibold text-muted-foreground transition-colors",
                     stat.color,
                   )}
                 >
@@ -154,7 +156,7 @@ export default async function WorkspacePage() {
                     <TooltipTrigger asChild>
                       <div
                         className={cn(
-                          "text-[32px] font-bold text-foreground transition-all leading-tight cursor-help",
+                          "text-[32px] font-semibold text-foreground transition-all leading-tight cursor-help",
                           stat.iconValueColor,
                         )}
                       >
@@ -162,13 +164,15 @@ export default async function WorkspacePage() {
                       </div>
                     </TooltipTrigger>
                     <TooltipContent className="rounded-md">
-                      <p className="text-[13px] font-bold">{stat.fullValue}</p>
+                      <p className="text-[13px] font-semibold">
+                        {stat.fullValue}
+                      </p>
                     </TooltipContent>
                   </Tooltip>
                 ) : (
                   <div
                     className={cn(
-                      "text-[32px] font-bold text-foreground transition-all leading-tight",
+                      "text-[32px] font-semibold text-foreground transition-all leading-tight",
                       stat.iconValueColor,
                     )}
                   >
@@ -187,7 +191,7 @@ export default async function WorkspacePage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
-            <h3 className="text-xl font-bold text-foreground">
+            <h3 className="text-xl font-semibold text-foreground">
               Recent Activity
             </h3>
             <p className="text-[14px] text-muted-foreground">
@@ -253,7 +257,7 @@ export default async function WorkspacePage() {
                           <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover/head:opacity-100 group-hover/head:text-primary transition-all duration-200" />
                         </div>
                       </TableHead>
-                      <TableHead className="text-right text-foreground font-bold h-11 pr-6">
+                      <TableHead className="text-right text-foreground font-semibold h-11 pr-6">
                         Action
                       </TableHead>
                     </TableRow>
@@ -279,7 +283,7 @@ export default async function WorkspacePage() {
                                   side="bottom"
                                   className="rounded-md"
                                 >
-                                  <p className="text-[13px] font-bold">
+                                  <p className="text-[13px] font-semibold">
                                     {scan.url}
                                   </p>
                                 </TooltipContent>

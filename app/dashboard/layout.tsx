@@ -32,7 +32,7 @@ export default function DashboardLayout({
         <div className="flex h-14 items-center border-b px-4 justify-between relative">
           <Link
             className={cn(
-              "flex items-center gap-2 font-bold transition-all duration-300",
+              "flex items-center gap-2 font-semibold transition-all duration-300",
               isCollapsed && "opacity-0 invisible w-0",
             )}
             href="/dashboard"
@@ -89,7 +89,7 @@ export default function DashboardLayout({
                   side="left"
                   className="p-0 w-64 border-r border-border/50"
                 >
-                  <div className="flex h-14 items-center border-b px-4 gap-2 font-bold bg-card">
+                  <div className="flex h-14 items-center border-b px-4 gap-2 font-semibold bg-card">
                     <Zap className="h-5 w-5 text-primary fill-primary" />
                     <span className="text-foreground font-semibold text-[18px]">
                       ConversionOS

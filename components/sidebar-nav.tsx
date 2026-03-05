@@ -73,7 +73,7 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
             >
               <Icon
                 className={cn(
-                  "h-4 w-4 shrink-0 font-bold",
+                  "h-4 w-4 shrink-0 font-semibold",
                   item.isActive && "stroke-[2.5px]",
                 )}
               />
@@ -108,7 +108,7 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
         {!isCollapsed && (
           <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-primary">
+              <span className="text-[12px] font-semibold text-primary">
                 Credits
               </span>
               <Zap className="h-3.5 w-3.5 text-primary fill-primary" />
@@ -128,7 +128,7 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
             <Button
               variant="default"
               size="sm"
-              className="w-full h-8 text-[12px] font-bold rounded-md bg-primary hover:bg-primary/90 text-primary-foreground shadow-none"
+              className="w-full h-8 text-[12px] font-semibold rounded-md bg-primary hover:bg-primary/90 text-primary-foreground shadow-none"
             >
               Upgrade
             </Button>

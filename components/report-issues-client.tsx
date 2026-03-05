@@ -109,7 +109,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
   return (
     <div className="lg:col-span-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
-        <h3 className="text-[18px] font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-[18px] font-semibold text-foreground flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-primary" />
           Prioritized Implementation Plan
         </h3>
@@ -121,7 +121,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                 key={p}
                 onClick={() => setFilter(p)}
                 className={cn(
-                  "relative h-8 text-[13px] font-bold px-4 rounded-md transition-colors  z-10 outline-none",
+                  "relative h-8 text-[13px] font-semibold px-4 rounded-md transition-colors  z-10 outline-none",
                   filter === p
                     ? "text-background"
                     : "text-muted-foreground hover:text-foreground",
@@ -153,7 +153,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                 variant="outline"
                 size="sm"
                 onClick={() => setFilter("all")}
-                className="mt-2 text-[12px] font-bold"
+                className="mt-2 text-[12px] font-semibold"
               >
                 Show all issues
               </Button>
@@ -175,7 +175,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                       <Badge
                         variant="outline"
                         className={cn(
-                          "text-[13px] font-bold  h-6 rounded-md border py-0 px-2 flex items-center gap-1",
+                          "text-[13px] font-semibold  h-6 rounded-md border py-0 px-2 flex items-center gap-1",
                           pInfo.color,
                         )}
                       >
@@ -184,14 +184,14 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                       </Badge>
                       <Badge
                         variant="secondary"
-                        className="text-[13px] font-bold  h-6 rounded-md border py-0 px-2 bg-muted/50 text-muted-foreground border-border/50"
+                        className="text-[13px] font-semibold  h-6 rounded-md border py-0 px-2 bg-muted/50 text-muted-foreground border-border/50"
                       >
                         {issue.category}
                       </Badge>
                     </div>
 
                     <div className="space-y-2">
-                      <h4 className="text-[16px] font-bold text-foreground leading-snug">
+                      <h4 className="text-[16px] font-semibold text-foreground leading-snug">
                         {issue.whatIsWrong}
                       </h4>
                       <p className="text-[13px] text-muted-foreground font-normal leading-relaxed">
@@ -206,7 +206,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                             <Lightbulb className="h-4 w-4 text-emerald-500" />
                           </div>
                           <div className="space-y-1.5">
-                            <span className="text-[13px] font-bold text-muted-foreground ">
+                            <span className="text-[13px] font-semibold text-muted-foreground ">
                               Recommended Fix
                             </span>
                             <p className="text-[14px] text-foreground font-normal leading-relaxed">
@@ -224,7 +224,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                             <Zap className="h-4 w-4 text-primary" />
                           </div>
                           <div className="space-y-1">
-                            <span className="text-[13px] font-bold text-primary  flex items-center gap-2">
+                            <span className="text-[13px] font-semibold text-primary  flex items-center gap-2">
                               Suggested Copywriting
                             </span>
                             <p className="text-[14px] font-medium italic text-foreground leading-relaxed">
@@ -242,7 +242,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                               issue.improvedCopy || "",
                             )
                           }
-                          className="h-9 px-4 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 text-[13px] font-bold shadow-none shrink-0"
+                          className="h-9 px-4 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 text-[13px] font-semibold shadow-none shrink-0"
                         >
                           {rewritingId === issue.id ? (
                             <motion.div
@@ -268,7 +268,7 @@ export function ReportIssuesClient({ initialIssues }: ReportIssuesClientProps) {
                     {issue.rewrittenOptions &&
                       issue.rewrittenOptions.length > 0 && (
                         <div className="mt-2 space-y-2">
-                          <span className="text-[11px] font-bold text-muted-foreground uppercase pl-1">
+                          <span className="text-[13px] font-semibold text-muted-foreground  pl-1">
                             Copy History
                           </span>
                           <div className="grid grid-cols-1 gap-2">

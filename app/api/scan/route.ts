@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     if (!url) return NextResponse.json({ error: "URL is required" }, { status: 400 });
 
     // Pre-check credits (Quick)
-    const activeUser = await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }});
+    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
     if (activeUser && activeUser.credits < 10) {
       return NextResponse.json({ error: "Insufficient credits (need 10)." }, { status: 403 });
     }

@@ -68,13 +68,13 @@ export function UserNav() {
             className="flex items-center gap-3 px-2 py-1.5 h-auto transition-colors rounded-md shadow-none border border-transparent select-none"
           >
             <div className="hidden md:flex flex-col items-end text-right">
-              <span className="text-[13px] font-bold text-foreground leading-tight">
+              <span className="text-[13px] font-semibold text-foreground leading-tight">
                 Vigneshwar GG
               </span>
             </div>
             <Avatar className="h-8 w-8 border border-border/50 shadow-none">
               <AvatarImage src="/avatar.jpg" alt="Vigneshwar GG" />
-              <AvatarFallback className="bg-muted text-[11px] font-bold">
+              <AvatarFallback className="bg-muted text-[13px] font-semibold">
                 VG
               </AvatarFallback>
             </Avatar>
@@ -88,12 +88,12 @@ export function UserNav() {
           {/* Profile Header */}
           <div className="p-4 flex items-center gap-4 bg-muted/5">
             <Avatar className="h-12 w-12 border border-border/50 shadow-none">
-              <AvatarFallback className="bg-muted text-[14px] font-bold">
+              <AvatarFallback className="bg-muted text-[14px] font-semibold">
                 VG
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-[14px] font-bold text-foreground leading-tight">
+              <span className="text-[14px] font-semibold text-foreground leading-tight">
                 Vigneshwar GG
               </span>
               <span className="text-[12px] text-muted-foreground font-medium">
@@ -108,7 +108,7 @@ export function UserNav() {
           <div className="p-4 bg-muted/5">
             <div className="p-3 bg-card border border-border/50 rounded-md flex items-center justify-between shadow-none">
               <div className="flex flex-col gap-1">
-                <span className="text-[13px] font-bold text-muted-foreground">
+                <span className="text-[13px] font-semibold text-muted-foreground">
                   Current Plan
                 </span>
                 <div className="h-4 w-20 bg-muted/50 rounded animate-pulse" />
@@ -116,7 +116,7 @@ export function UserNav() {
               <Button
                 variant="secondary"
                 size="sm"
-                className="h-8 text-[12px] font-bold bg-muted/50 hover:bg-muted rounded-md shadow-none"
+                className="h-8 text-[12px] font-semibold bg-muted/50 hover:bg-muted rounded-md shadow-none"
               >
                 Manage
               </Button>
@@ -127,7 +127,7 @@ export function UserNav() {
 
           {/* Mobile Notifications - Stacked */}
           <div className="sm:hidden p-4 space-y-3">
-            <span className="text-[13px] font-bold text-muted-foreground pl-1 uppercase">
+            <span className="text-[13px] font-semibold text-muted-foreground pl-1 ">
               Notifications
             </span>
             <div className="flex flex-col gap-2">
@@ -152,7 +152,7 @@ export function UserNav() {
 
           {/* Appearance */}
           <div className="p-4 space-y-3">
-            <span className="text-[13px] font-bold text-muted-foreground pl-1">
+            <span className="text-[13px] font-semibold text-muted-foreground pl-1">
               APPEARANCE
             </span>
             <div className="grid grid-cols-3 gap-1 bg-muted/30 p-1 rounded-lg border border-border/50 relative">
@@ -165,7 +165,7 @@ export function UserNav() {
                   key={item.id}
                   onClick={() => setTheme(item.id)}
                   className={cn(
-                    "relative flex h-9 items-center justify-center gap-2 text-[13px] font-bold rounded-md transition-colors outline-none",
+                    "relative flex h-9 items-center justify-center gap-2 text-[13px] font-semibold rounded-md transition-colors outline-none",
                     theme === item.id
                       ? "text-background"
                       : "text-muted-foreground hover:text-foreground",
@@ -213,7 +213,7 @@ export function UserNav() {
           <div className="p-1">
             <DropdownMenuItem className="py-3 px-4 cursor-pointer focus:bg-red-50 dark:focus:bg-red-950/20 text-red-500 rounded-md group">
               <LogOut className="h-4 w-4 mr-3 group-hover:scale-110 transition-transform" />
-              <span className="text-[13px] font-bold">Sign out</span>
+              <span className="text-[13px] font-semibold">Sign out</span>
             </DropdownMenuItem>
           </div>
         </DropdownMenuContent>

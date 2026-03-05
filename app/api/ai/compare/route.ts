@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Pre-check credits
-    const activeUser = await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }});
+    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
     if (activeUser && activeUser.credits < 5) {
       return NextResponse.json({ error: "Insufficient credits (need 5 for comparison)." }, { status: 403 });
     }

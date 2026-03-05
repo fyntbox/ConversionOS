@@ -86,7 +86,7 @@ export default function AnalysePage() {
   return (
     <div className="flex-1 space-y-10 p-4 md:p-8 pt-6 container mx-auto">
       <div className="flex flex-col">
-        <h2 className="text-[20px] font-bold tracking-tight text-foreground">
+        <h2 className="text-[20px] font-semibold text-foreground">
           AI Conversion Analysis
         </h2>
         <p className="text-muted-foreground text-[14px]">
@@ -100,9 +100,11 @@ export default function AnalysePage() {
             <CardHeader className="bg-muted/30 border-b pb-6">
               <div className="flex items-center gap-2 text-primary mb-1">
                 <Zap className="h-4 w-4 fill-primary" />
-                <span className="text-[13px] font-bold ">Revenue Audit</span>
+                <span className="text-[13px] font-semibold ">
+                  Revenue Audit
+                </span>
               </div>
-              <CardTitle className="text-2xl font-bold">
+              <CardTitle className="text-2xl font-semibold">
                 Website Details
               </CardTitle>
               <CardDescription className="text-[14px] font-medium">
@@ -118,7 +120,7 @@ export default function AnalysePage() {
                 {/* Website URL */}
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <label className="text-[14px] font-bold text-foreground">
+                    <label className="text-[14px] font-semibold text-foreground">
                       Website URL
                     </label>
                     <span className="text-[13px] text-muted-foreground font-medium">
@@ -140,21 +142,21 @@ export default function AnalysePage() {
                     <button
                       type="button"
                       onClick={() => tryWithUrl("https://stripe.com")}
-                      className="text-[12px] text-primary hover:underline font-semibold"
+                      className="text-[13px] text-primary hover:underline font-semibold"
                     >
                       stripe.com
                     </button>
                     <button
                       type="button"
                       onClick={() => tryWithUrl("https://notion.so")}
-                      className="text-[12px] text-primary hover:underline font-semibold"
+                      className="text-[13px] text-primary hover:underline font-semibold"
                     >
                       notion.so
                     </button>
                     <button
                       type="button"
                       onClick={() => tryWithUrl("https://vercel.com")}
-                      className="text-[12px] text-primary hover:underline font-semibold"
+                      className="text-[13px] text-primary hover:underline font-semibold"
                     >
                       vercel.com
                     </button>
@@ -163,7 +165,7 @@ export default function AnalysePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
-                    <label className="text-[14px] font-bold text-foreground">
+                    <label className="text-[14px] font-semibold text-foreground">
                       Monthly Visitors
                     </label>
                     <Input
@@ -175,7 +177,7 @@ export default function AnalysePage() {
                     />
                   </div>
                   <div className="space-y-3">
-                    <label className="text-[14px] font-bold text-foreground">
+                    <label className="text-[14px] font-semibold text-foreground">
                       Conversion Rate (%)
                     </label>
                     <Input
@@ -188,7 +190,7 @@ export default function AnalysePage() {
                     />
                   </div>
                   <div className="space-y-3 md:col-span-2">
-                    <label className="text-[14px] font-bold text-foreground">
+                    <label className="text-[14px] font-semibold text-foreground">
                       AI Model
                     </label>
                     <Select value={aiModel} onValueChange={setAiModel}>
@@ -198,20 +200,20 @@ export default function AnalysePage() {
                       <SelectContent>
                         <SelectItem value="nemotron">
                           <div className="flex flex-col">
-                            <span className="font-bold">
+                            <span className="font-semibold">
                               Nemotron 70B (Cloud)
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-[13px] text-muted-foreground">
                               OpenRouter Free Tier
                             </span>
                           </div>
                         </SelectItem>
                         <SelectItem value="mistral">
                           <div className="flex flex-col">
-                            <span className="font-bold">
+                            <span className="font-semibold">
                               Mistral 7B (Local)
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-[13px] text-muted-foreground">
                               Ollama - Mistral 7B Instruct v0.1
                             </span>
                           </div>
@@ -261,7 +263,7 @@ export default function AnalysePage() {
         <div className="lg:col-span-2 space-y-6">
           <Card className="border-border/50 bg-card/60 backdrop-blur-md rounded-md shadow-none ring-0">
             <CardHeader className="pb-4">
-              <CardTitle className="text-[18px] font-bold">
+              <CardTitle className="text-[18px] font-semibold">
                 What you'll receive
               </CardTitle>
               <CardDescription className="font-medium text-[13px]">
@@ -320,7 +322,7 @@ export default function AnalysePage() {
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               <TrendingUp className="h-24 w-24" />
             </div>
-            <h4 className="font-bold text-[18px] mb-6">How it works</h4>
+            <h4 className="font-semibold text-[18px] mb-6">How it works</h4>
             <div className="space-y-8">
               {[
                 {
@@ -341,13 +343,13 @@ export default function AnalysePage() {
               ].map((step, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="flex flex-col items-center">
-                    <div className="h-8 w-8 rounded-md bg-primary text-primary-foreground border-4 border-background flex items-center justify-center text-[13px] font-bold z-10 shrink-0">
+                    <div className="h-8 w-8 rounded-md bg-primary text-primary-foreground border-4 border-background flex items-center justify-center text-[13px] font-semibold z-10 shrink-0">
                       {step.step}
                     </div>
                     {i < 2 && <div className="w-0.5 h-full bg-border -mt-1" />}
                   </div>
                   <div className="pb-2">
-                    <p className="text-[14px] font-bold leading-none mb-1.5">
+                    <p className="text-[14px] font-semibold leading-none mb-1.5">
                       {step.label}
                     </p>
                     <p className="text-[13px] text-muted-foreground font-medium leading-relaxed">

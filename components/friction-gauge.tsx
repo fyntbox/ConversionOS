@@ -69,10 +69,10 @@ export function FrictionGauge({
         />
       </svg>
       <div className="absolute flex flex-col items-center justify-center text-center">
-        <span className={cn("text-4xl font-bold", getColor(score))}>
+        <span className={cn("text-4xl font-semibold", getColor(score))}>
           {score}
         </span>
-        <span className="text-[13px] font-bold text-muted-foreground mt-1">
+        <span className="text-[13px] font-semibold text-muted-foreground mt-1">
           Friction
         </span>
       </div>

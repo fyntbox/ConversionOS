@@ -38,7 +38,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-export const dynamic = "force-dynamic";
+import { UxAuditModal } from "@/components/ux-audit-modal";
 
 export default async function WorkspacePage() {
   const scans = await prisma.scan.findMany({
@@ -65,7 +65,7 @@ export default async function WorkspacePage() {
   const revenueLift = totalRevenueLeakage / (scans.length || 1);
 
   return (
-    <div className="flex-1 space-y-8 p-4 md:p-8 pt-6 max-w-7xl mx-auto">
+    <div className="flex-1 space-y-8 p-4 md:p-8 pt-6 container mx-auto">
       <div className="flex items-center justify-between space-y-2">
         <div className="flex flex-col">
           <h2 className="text-[20px] font-semibold text-foreground">
@@ -85,6 +85,7 @@ export default async function WorkspacePage() {
               Competitor Analysis
             </Button>
           </Link>
+          <UxAuditModal />
           <Link href="/dashboard/analyse">
             <Button className="text-[13px] rounded-md shadow-none h-9">
               <Search className="mr-2 h-4 w-4" />

@@ -33,6 +33,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { DownloadReportButton } from "@/components/download-report-button";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function HistoryPage() {
   });
 
   return (
-    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6 max-w-7xl mx-auto">
+    <div className="flex-1 space-y-6 p-4 md:p-8 pt-6 container mx-auto">
       <div className="flex flex-col gap-1">
         <h2 className="text-[20px] font-semibold text-foreground">
           Scan History & Reports
@@ -189,13 +190,14 @@ export default async function HistoryPage() {
                               <ArrowUpRight className="h-4 w-4" />
                             </Button>
                           </Link>
-                          <Button
+                          <DownloadReportButton
+                            data={scan.reportJson}
+                            filename={`audit-${scan.url.replace(/[^a-z0-9]/gi, "_").toLowerCase()}`}
                             variant="ghost"
                             size="icon"
+                            showText={false}
                             className="h-8 w-8 hover:bg-primary/10 hover:text-primary transition-all active:scale-95 rounded-md shadow-none"
-                          >
-                            <Download className="h-4 w-4" />
-                          </Button>
+                          />
                           <Button
                             variant="ghost"
                             size="icon"

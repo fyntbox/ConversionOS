@@ -13,6 +13,12 @@ export async function POST(req: Request) {
       );
     }
 
+    // Pre-check credits
+    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
+    if (activeUser && activeUser.credits < 1) {
+      return NextResponse.json({ error: "Insufficient credits (need 1 for rewrite)." }, { status: 403 });
+    }
+
     const result = await rewriteCopy(context, currentCopy);
 
     // Deduct 1 credit for rewrite

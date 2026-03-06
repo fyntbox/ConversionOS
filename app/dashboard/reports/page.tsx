@@ -17,6 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { DownloadReportButton } from "@/components/download-report-button";
 
 export const dynamic = "force-dynamic";
 
@@ -104,11 +105,21 @@ export default async function ReportsPage() {
                       +${scan.revenueLeakage.toLocaleString()}/mo
                     </TableCell>
                     <TableCell className="text-right">
-                      <Link href={`/dashboard/scans/${scan.id}`}>
-                        <Button variant="outline" size="sm">
-                          View Report
-                        </Button>
-                      </Link>
+                      <div className="flex items-center justify-end gap-2">
+                        <Link href={`/dashboard/scans/${scan.id}`}>
+                          <Button variant="outline" size="sm">
+                            View Report
+                          </Button>
+                        </Link>
+                        <DownloadReportButton
+                          data={scan.reportJson}
+                          filename={`audit-${scan.url.replace(/[^a-z0-9]/gi, "_").toLowerCase()}`}
+                          variant="ghost"
+                          size="icon"
+                          showText={false}
+                          className="h-9 w-9"
+                        />
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))

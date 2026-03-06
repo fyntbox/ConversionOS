@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Search, Target, History, Zap } from "lucide-react";
+import {
+  LayoutGrid,
+  Search,
+  Eye,
+  FileText,
+  Target,
+  History,
+  Settings,
+  Zap,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -20,13 +29,13 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
 
   const navItems = [
     {
-      title: "Workspace",
+      title: "Overview",
       href: "/dashboard",
       icon: LayoutGrid,
       isActive: pathname === "/dashboard",
     },
     {
-      title: "Analyse Website",
+      title: "Scan Website",
       href: "/dashboard/analyse",
       icon: Search,
       isActive:
@@ -34,18 +43,34 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
         pathname.startsWith("/dashboard/scans"),
     },
     {
-      title: "Competitors Analysis",
+      title: "UX Audit",
+      href: "/dashboard/ux-audit",
+      icon: Eye,
+      isActive: pathname.startsWith("/dashboard/ux-audit"),
+    },
+    {
+      title: "Reports",
+      href: "/dashboard/reports",
+      icon: FileText,
+      isActive: pathname.startsWith("/dashboard/reports"),
+    },
+    {
+      title: "Competitor Analysis",
       href: "/dashboard/competitors",
       icon: Target,
       isActive: pathname.startsWith("/dashboard/competitors"),
     },
     {
-      title: "Scan History & Reports",
+      title: "History",
       href: "/dashboard/history",
       icon: History,
-      isActive:
-        pathname.startsWith("/dashboard/history") ||
-        pathname.startsWith("/dashboard/reports"),
+      isActive: pathname.startsWith("/dashboard/history"),
+    },
+    {
+      title: "Settings",
+      href: "/dashboard/settings",
+      icon: Settings,
+      isActive: pathname.startsWith("/dashboard/settings"),
     },
   ];
 

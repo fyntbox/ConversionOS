@@ -7,6 +7,7 @@ import { extractQuickWins } from "@/ai/chains/quickwins.chain";
 import { calculateRevenueImpact, RevenueModelInput } from "@/lib/revenue-model";
 import { prisma } from "@/lib/prisma";
 import { ScanReport } from "@/types/scan.types";
+import { CREDIT_COSTS, deductCredits, getOrCreateTestUser } from "@/lib/credits";
 
 export async function POST(req: NextRequest) {
   try {
@@ -21,10 +22,13 @@ export async function POST(req: NextRequest) {
     // Verify URL
     if (!url) return NextResponse.json({ error: "URL is required" }, { status: 400 });
 
+    const user = await getOrCreateTestUser();
+
     // Pre-check credits (Quick)
-    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
-    if (activeUser && activeUser.credits < 10) {
-      return NextResponse.json({ error: "Insufficient credits (need 10)." }, { status: 403 });
+    if (user.credits < CREDIT_COSTS.SCAN) {
+      return NextResponse.json({ 
+        error: `Insufficient credits. Need ${CREDIT_COSTS.SCAN} for Website Scan.` 
+      }, { status: 403 });
     }
 
     // 1. Scrape Text
@@ -47,9 +51,6 @@ export async function POST(req: NextRequest) {
     ]);
 
     // 4. Revenue Leakage Modeling
-    // Friction Reduction is sum of estimated lifts from top 3 issues roughly.
-    // Or we map the friction score to a standard offset. Let's use (100 - score.overallScore) / 2
-    // If score is 80, friction is 20, estimated relief is 10%
     const frictionReductionPercent = (100 - score.overallScore) / 2;
     
     const revenueInput: RevenueModelInput = {
@@ -68,27 +69,8 @@ export async function POST(req: NextRequest) {
       quickWins: quickWins as any
     };
 
-    // 5. Store in Database and Deduct Credits (Sequential to avoid transaction timeouts)
+    // 5. Store in Database and Deduct Credits
     console.log(`[Scan] AI tasks complete. Persisting results...`);
-
-    // Fetch user again right before DB ops (to ensure fresh connection)
-    let user = await prisma.user.findUnique({ where: { email: "founder@conversionos.com" }});
-    
-    if (!user) {
-      user = await prisma.user.create({
-        data: {
-          email: "founder@conversionos.com",
-          name: "Test Founder",
-          credits: 190, // Initial 200 - 10 for this scan
-        } as any
-      });
-    } else {
-      // Deduct credits
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { credits: { decrement: 10 } } as any
-      });
-    }
 
     // Create scan record
     const scan = await prisma.scan.create({
@@ -102,6 +84,9 @@ export async function POST(req: NextRequest) {
         aiModel: aiConfig.modelName,
       } as any
     });
+
+    // Centralized deduction
+    await deductCredits(user.email, CREDIT_COSTS.SCAN);
 
     console.log(`[Scan] Completed completely for ${url}. ScanID: ${scan.id}`);
     

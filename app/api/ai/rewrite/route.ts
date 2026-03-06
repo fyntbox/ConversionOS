@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { rewriteCopy } from "@/ai/chains/rewrite.chain";
-import { prisma } from "@/lib/prisma";
+import { CREDIT_COSTS, deductCredits, getOrCreateTestUser } from "@/lib/credits";
 
 export async function POST(req: Request) {
   try {
@@ -13,27 +13,19 @@ export async function POST(req: Request) {
       );
     }
 
+    const user = await getOrCreateTestUser();
+
     // Pre-check credits
-    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
-    if (activeUser && activeUser.credits < 1) {
-      return NextResponse.json({ error: "Insufficient credits (need 1 for rewrite)." }, { status: 403 });
+    if (user.credits < CREDIT_COSTS.REWRITE) {
+      return NextResponse.json({ 
+        error: `Insufficient credits. Need ${CREDIT_COSTS.REWRITE} for Rewrite.` 
+      }, { status: 403 });
     }
 
     const result = await rewriteCopy(context, currentCopy);
 
-    // Deduct 1 credit for rewrite
-    try {
-      await prisma.user.updateMany({
-        where: { email: "founder@conversionos.com" }, // Using mock user as seen in scan/route.ts
-        data: {
-          credits: {
-            decrement: 1
-          }
-        } as any
-      });
-    } catch (e) {
-      console.error("Failed to deduct credit:", e);
-    }
+    // Deduct credit
+    await deductCredits(user.email, CREDIT_COSTS.REWRITE);
 
     return NextResponse.json(result);
   } catch (error) {

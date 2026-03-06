@@ -3,6 +3,7 @@ import { scrapeWebsite } from "@/lib/scraper";
 import { getPageStructure } from "@/ai/chains/structure.chain";
 import { compareWebsites } from "@/ai/chains/compare.chain";
 import { prisma } from "@/lib/prisma";
+import { CREDIT_COSTS, deductCredits, getOrCreateTestUser } from "@/lib/credits";
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,10 +14,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Both URLs are required" }, { status: 400 });
     }
 
+    const user = await getOrCreateTestUser();
+
     // Pre-check credits
-    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
-    if (activeUser && activeUser.credits < 10) {
-      return NextResponse.json({ error: "Insufficient credits (need 10 for comparison)." }, { status: 403 });
+    if (user.credits < CREDIT_COSTS.COMPETITOR_ANALYSIS) {
+      return NextResponse.json({ 
+        error: `Insufficient credits. Need ${CREDIT_COSTS.COMPETITOR_ANALYSIS} for Comparison.` 
+      }, { status: 403 });
     }
 
     const aiConfig = {
@@ -53,30 +57,22 @@ export async function POST(req: NextRequest) {
     const comparison = await compareWebsites(yourStructure, competitorStructure, aiConfig as any);
 
     // 4. Save and Deduct Credits
-    try {
-        const user = await prisma.user.findUnique({ where: { email: "founder@conversionos.com" }});
-        if (user) {
-            await (prisma as any).comparison.create({
-                data: {
-                    userId: user.id,
-                    yourUrl,
-                    competitorUrl,
-                    yourScore: comparison.yourScore,
-                    competitorScore: comparison.competitorScore,
-                    comparisonJson: comparison as any,
-                    aiProvider: aiConfig.provider,
-                    aiModel: aiConfig.modelName,
-                } as any
-            });
-            
-            await prisma.user.update({
-                where: { id: user.id },
-                data: { credits: { decrement: 10 } } as any
-            });
-        }
-    } catch (e) {
-        console.error("Failed to save comparison or deduct credits:", e);
-    }
+    console.log(`[Compare] Persisting results...`);
+    await (prisma as any).comparison.create({
+      data: {
+        userId: user.id,
+        yourUrl,
+        competitorUrl,
+        yourScore: comparison.yourScore,
+        competitorScore: comparison.competitorScore,
+        comparisonJson: comparison as any,
+        aiProvider: aiConfig.provider,
+        aiModel: aiConfig.modelName,
+      } as any
+    });
+    
+    // Centralized deduction
+    await deductCredits(user.email, CREDIT_COSTS.COMPETITOR_ANALYSIS);
 
     return NextResponse.json(comparison);
 

@@ -3,6 +3,7 @@ import { scrapeWebsite } from "@/lib/scraper";
 import { runUxAudit } from "@/ai/chains/ux-audit.chain";
 import { prisma } from "@/lib/prisma";
 import { UxAuditReport } from "@/types/ux-audit.types";
+import { CREDIT_COSTS, deductCredits, getOrCreateTestUser } from "@/lib/credits";
 
 export async function POST(req: NextRequest) {
   try {
@@ -17,10 +18,13 @@ export async function POST(req: NextRequest) {
     // Verify URL
     if (!url) return NextResponse.json({ error: "URL is required" }, { status: 400 });
 
+    const user = await getOrCreateTestUser();
+
     // Pre-check credits
-    const activeUser = (await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }})) as any;
-    if (activeUser && activeUser.credits < 10) {
-      return NextResponse.json({ error: "Insufficient credits (need 10 for UX Audit)." }, { status: 403 });
+    if (user.credits < CREDIT_COSTS.UX_AUDIT) {
+      return NextResponse.json({ 
+        error: `Insufficient credits. Need ${CREDIT_COSTS.UX_AUDIT} for UX Audit.` 
+      }, { status: 403 });
     }
 
     // 1. Scrape Text
@@ -34,21 +38,8 @@ export async function POST(req: NextRequest) {
     console.log(`[UX Audit] AI: Analyzing UX for ${url}...`);
     const auditReport = await runUxAudit(url, pageText, aiConfig as any);
 
-    // 3. Store in Database
+    // 3. Store and Deduct
     console.log(`[UX Audit] AI tasks complete. Persisting results...`);
-
-    // Fetch user (simplifying for internal test like existing scan API)
-    let user = await prisma.user.findFirst({ where: { email: "founder@conversionos.com" }});
-    
-    if (!user) {
-      user = await prisma.user.create({
-        data: {
-          email: "founder@conversionos.com",
-          name: "Test Founder",
-          credits: 200,
-        } as any
-      });
-    }
 
     // Create UX Audit record
     const uxAudit = await prisma.uxAudit.create({
@@ -69,11 +60,8 @@ export async function POST(req: NextRequest) {
       } as any
     });
 
-    // Deduct credits for UX audit
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { credits: { decrement: 10 } } as any
-    });
+    // Centralized deduction
+    await deductCredits(user.email, CREDIT_COSTS.UX_AUDIT);
 
     console.log(`[UX Audit] Completed for ${url}. AuditID: ${uxAudit.id}`);
     

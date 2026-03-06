@@ -1,5 +1,4 @@
-"use client";
-
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -26,6 +25,28 @@ interface SidebarNavProps {
 
 export function SidebarNav({ isCollapsed }: SidebarNavProps) {
   const pathname = usePathname();
+  const [credits, setCredits] = useState<number | null>(null);
+  const [totalCredits, setTotalCredits] = useState(200);
+
+  useEffect(() => {
+    const fetchCredits = async () => {
+      try {
+        const res = await fetch("/api/user/credits");
+        const data = await res.json();
+        if (data.credits !== undefined) {
+          setCredits(data.credits);
+          setTotalCredits(data.totalCredits || 200);
+        }
+      } catch (err) {
+        console.error("Failed to fetch credits:", err);
+      }
+    };
+
+    fetchCredits();
+    // Refresh every 30 seconds to stay updated
+    const interval = setInterval(fetchCredits, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const navItems = [
     {
@@ -73,6 +94,9 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
       isActive: pathname.startsWith("/dashboard/settings"),
     },
   ];
+
+  const creditPercentage =
+    credits !== null ? (credits / totalCredits) * 100 : 0;
 
   return (
     <nav
@@ -140,13 +164,15 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
             </div>
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[13px]">
-                <span className="font-medium text-foreground">120 / 200</span>
+                <span className="font-medium text-foreground">
+                  {credits !== null ? `${credits} / ${totalCredits}` : "..."}
+                </span>
                 <span className="text-muted-foreground">Free Plan</span>
               </div>
               <div className="h-1.5 w-full bg-primary/10 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary rounded-full transition-all duration-500"
-                  style={{ width: "60%" }}
+                  style={{ width: `${creditPercentage}%` }}
                 />
               </div>
             </div>
@@ -167,7 +193,9 @@ export function SidebarNav({ isCollapsed }: SidebarNavProps) {
               </div>
             </TooltipTrigger>
             <TooltipContent side="right">
-              <p className="font-semibold text-[13px]">120 Credits</p>
+              <p className="font-semibold text-[13px]">
+                {credits !== null ? `${credits} Credits` : "..."}
+              </p>
             </TooltipContent>
           </Tooltip>
         )}
